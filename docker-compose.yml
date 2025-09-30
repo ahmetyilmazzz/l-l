@@ -1,0 +1,16 @@
+services:
+  litellm:
+    image: ghcr.io/berriai/litellm:main-latest
+    platform: linux/arm64/v8
+    entrypoint: ["litellm"]
+    command: ["--host","0.0.0.0","--port","4000","--config","/app/config.yaml","--debug"]
+    ports:
+      - "4000:4000"
+    environment:
+      GOOGLE_APPLICATION_CREDENTIALS: /app/key.json
+      VERTEXAI_PROJECT: "gen-lang-client-0151985854"
+      VERTEXAI_LOCATION: "us-central1"
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - ./.keys/litellm-proxy.json:/app/key.json:ro
+    restart: unless-stopped
